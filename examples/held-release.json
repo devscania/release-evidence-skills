@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "candidate": "1111111111111111111111111111111111111111",
+  "required": ["unit tests", "browser smoke test", "image runtime"],
+  "evidence": {
+    "unit tests": {"candidate": "1111111111111111111111111111111111111111", "result": "pass", "source": "synthetic example: unit suite"},
+    "browser smoke test": {"candidate": "1111111111111111111111111111111111111111", "result": "fail", "source": "synthetic example: the downloaded file did not open"},
+    "image runtime": {"candidate": "1111111111111111111111111111111111111111", "result": "skipped"}
+  }
+}
