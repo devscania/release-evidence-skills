@@ -1,0 +1,45 @@
+name: Release Evidence
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: release-evidence / unit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the event revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Record the tested revision
+        shell: bash
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          tested_sha="$(git rev-parse HEAD)"
+          if [[ "$tested_sha" != "$GITHUB_SHA" ]]; then
+            printf 'Expected %s but checked out %s\n' "$GITHUB_SHA" "$tested_sha" >&2
+            exit 1
+          fi
+          tree="$(git rev-parse 'HEAD^{tree}')"
+          {
+            printf '### Test input\n\n'
+            printf -- '- Checked-out commit: `%s`\n' "$tested_sha"
+            printf -- '- Tree: `%s`\n' "$tree"
+            printf -- '- Event: `%s`\n' "$GITHUB_EVENT_NAME"
+            if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+              printf -- '- PR head (not the tested merge commit): `%s`\n' "$PR_HEAD"
+            fi
+            printf -- '- Run: %s/%s/actions/runs/%s (attempt %s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf -- '- Python: %s\n' "$(python3 --version)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Run the standard-library test suite
+        run: python3 -B -m unittest discover -s tests -v
