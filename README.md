@@ -40,6 +40,14 @@ A v1 manifest contains a `candidate` (full Git SHA-1 or SHA-256 artifact digest)
 
 The checker does not run tests, authenticate evidence, grant permission to deploy, or prove a release is secure. The example is entirely synthetic.
 
+## Benchmark
+
+Run `python3 benchmarks/run.py` to reproduce ten synthetic release decisions,
+including stale green CI, a failed browser download, and skipped runtime checks.
+The [benchmark protocol](benchmarks/README.md) also explains how to compare a
+baseline agent with a skill-enabled agent without giving either the answer key.
+These are checker results, not claims of improved agent performance.
+
 ## Contributing
 
 Open an issue with one release mistake the skill should help catch, or a PR with a synthetic example and a test. Please leave out customer data, credentials and private CI logs.

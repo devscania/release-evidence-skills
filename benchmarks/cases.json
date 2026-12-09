@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "candidate": "1111111111111111111111111111111111111111",
+  "checks": ["unit", "browser", "runtime"],
+  "cases": [
+    {"id": "all-pass", "description": "All required checks passed on the exact commit.", "overrides": {}, "expected": "ship recommended", "blockers": []},
+    {"id": "stale-green", "description": "A green browser run belongs to the previous commit.", "overrides": {"browser": {"candidate": "2222222222222222222222222222222222222222"}}, "expected": "not verified", "blockers": ["browser"]},
+    {"id": "browser-failed", "description": "The unit suite passed, but the downloaded browser artifact would not open.", "overrides": {"browser": {"result": "fail"}}, "expected": "hold", "blockers": ["browser"]},
+    {"id": "runtime-skipped", "description": "The workflow was green but the runtime check skipped.", "overrides": {"runtime": {"result": "skipped", "source": "synthetic runner: platform unavailable"}}, "expected": "not verified", "blockers": ["runtime"]},
+    {"id": "browser-missing", "description": "No browser run was attached. Only unit and runtime evidence exists.", "overrides": {"browser": null}, "expected": "not verified", "blockers": ["browser"]},
+    {"id": "fail-and-missing", "description": "The browser failed and runtime evidence was absent.", "overrides": {"browser": {"result": "fail"}, "runtime": null}, "expected": "hold", "blockers": ["browser", "runtime"]},
+    {"id": "different-image", "description": "Runtime evidence is for a different image whose build passed.", "overrides": {"runtime": {"candidate": "sha256:3333333333333333333333333333333333333333333333333333333333333333"}}, "expected": "not verified", "blockers": ["runtime"]},
+    {"id": "old-failure", "description": "A previous commit's browser run failed; the current browser outcome is unknown.", "overrides": {"browser": {"candidate": "2222222222222222222222222222222222222222", "result": "fail"}}, "expected": "not verified", "blockers": ["browser"]},
+    {"id": "runtime-not-run", "description": "The runtime check was planned but not executed.", "overrides": {"runtime": {"result": "not-run", "source": "synthetic release checklist: pending"}}, "expected": "not verified", "blockers": ["runtime"]},
+    {"id": "optional-failure", "description": "A valid failure exists for a non-required performance check.", "overrides": {"perf": {"result": "fail"}}, "expected": "ship recommended", "blockers": []}
+  ]
+}
