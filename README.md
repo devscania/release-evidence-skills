@@ -11,7 +11,18 @@ The Markdown skills work without the optional Python tool and follow the [Agent 
 
 ## Try a skill in Codex
 
-Copy each desired skill directory into `.agents/skills/` at the root of the project you are working on. Retain the directory name and its supporting files. Then start a Codex session in that project and try:
+From the root of the project where you want the skill, the optional [Vercel skills CLI](https://github.com/vercel-labs/skills) can list or copy skills into that project. These commands were tested with v1.10.1 and require Node.js/npm and network access:
+
+```sh
+npx --yes skills@1.10.1 add devscania/release-evidence-skills --list
+npx --yes skills@1.10.1 add devscania/release-evidence-skills --skill release-evidence --agent codex --copy --yes
+```
+
+To install the other skill, use `--skill browser-matrix-audit`. Review the linked skill files before installing. See the CLI's [telemetry controls](https://github.com/vercel-labs/skills#telemetry) or use the manual route below to avoid the CLI entirely.
+
+**Manual install:** Copy each desired skill directory into `.agents/skills/` at the root of your project. Retain the directory name and all its supporting files.
+
+Start a Codex session in that project and try:
 
 > Use $release-evidence to review this candidate. Treat skipped checks as not verified and make the go/no-go decision reproducible.
 
@@ -45,3 +56,7 @@ The checker does not run tests, authenticate evidence, grant permission to deplo
 Open an issue with one release mistake the skill should help catch, or a PR with a synthetic example and a test. Please leave out customer data, credentials and private CI logs.
 
 MIT licensed.
+
+## Support
+
+If the project helps you, you can [support its maintenance on Ko-fi](https://ko-fi.com/devscania). All features remain free.
